@@ -58,6 +58,17 @@ h2 em { color: var(--blue); }
 .nav-links a:hover { color: var(--cream); }
 
 /* ---------- Hero ---------- */
+.hero-wrap { position: relative; isolation: isolate; padding-bottom: 8px; }
+.hero-bg { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center 35%; opacity: 0.7; }
+.hero-wrap::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--java) 6%, rgba(35, 24, 21, 0.6) 52%, rgba(35, 24, 21, 0.2)),
+    linear-gradient(0deg, var(--java) 2%, transparent 38%);
+}
+
+.car-media:has(.car-photo) { padding: 0; }
+.car-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero { padding-top: 56px; }
 .hero-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between; }
 .hero-text { flex: 1 1 520px; min-width: 0; }
@@ -128,6 +139,7 @@ h2 em { color: var(--blue); }
 .car-foot small { font-size: 11px; color: var(--muted); white-space: nowrap; }
 .skel { min-height: 330px; opacity: 0.5; }
 .note { margin-top: 20px; font-size: 13px; color: var(--soil); }
+
 
 /* ---------- Bento ---------- */
 .sec-red h2 { margin-bottom: 52px; }
